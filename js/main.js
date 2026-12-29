@@ -12,6 +12,7 @@
   const overlayTitleEl = document.getElementById('gameover-title');
   const overlayMessageEl = document.getElementById('gameover-message');
   const overlayScoreEl = document.getElementById('gameover-score');
+  const startBtn = document.getElementById('start-btn');
   const nextLevelBtn = document.getElementById('next-level-btn');
   const restartBtn = document.getElementById('restart-btn');
 
@@ -56,11 +57,20 @@
     });
   }
 
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      game.startGame();
+      if (overlayEl) overlayEl.classList.add('hidden');
+    });
+  }
+
   window.addEventListener('keydown', (event) => {
     if (event.code === 'KeyP' || event.code === 'Escape') {
       game.togglePause();
     } else if (event.code === 'Enter') {
-      if (game.state === 'levelcomplete') {
+      if (game.state === 'title') {
+        game.startGame();
+      } else if (game.state === 'levelcomplete') {
         game.nextLevel();
       } else if (game.state === 'gameover') {
         game.reset();
@@ -130,11 +140,20 @@
     });
   }
 
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      game.startGame();
+      if (overlayEl) overlayEl.classList.add('hidden');
+    });
+  }
+
   window.addEventListener('keydown', (event) => {
     if (event.code === 'KeyP' || event.code === 'Escape') {
       game.togglePause();
     } else if (event.code === 'Enter') {
-      if (game.state === 'levelcomplete') {
+      if (game.state === 'title') {
+        game.startGame();
+      } else if (game.state === 'levelcomplete') {
         game.nextLevel();
       } else if (game.state === 'gameover') {
         game.reset();

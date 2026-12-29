@@ -14,6 +14,14 @@
 
       this.sfx = new window.SoundFX();
       this.reset();
+      this.state = 'title';
+      this.resultTitle = 'PROJECTILE ABSORPTION';
+      this.resultMessage =
+        'Move with A/D or ←/→. Press SPACE near incoming shots to ABSORB, then press SPACE again to FIRE back.';
+    }
+
+    startGame() {
+      this.reset();
     }
 
     reset() {
