@@ -24,6 +24,10 @@
       this.patrolDir = 1;
       this.spreadCount = (levelConfig && levelConfig.spreadCount) || 1;
       this.spreadAngle = (levelConfig && levelConfig.spreadAngle) || 0;
+      this.patterns = (levelConfig && levelConfig.patterns) || ['aimed'];
+      this.doubleTapDelay = (levelConfig && levelConfig.doubleTapDelay) || 0.35;
+      this.patternIndex = 0;
+      this.pendingFollowUp = false;
       this.variant = (levelConfig && levelConfig.enemyVariant) || 'standard';
     }
 
@@ -61,17 +65,43 @@
 
       this.fireTimer -= dt;
       if (this.fireTimer <= 0) {
-        this.fireTimer += this.fireInterval;
-        this._fireAt(player, projectiles);
+        const pattern = this.patterns[this.patternIndex % this.patterns.length];
+        if (pattern === 'doubleTap' && !this.pendingFollowUp) {
+          this.pendingFollowUp = true;
+          this.fireTimer += this.doubleTapDelay;
+          this._fireAt(player, projectiles, 'aimed');
+        } else {
+          this.pendingFollowUp = false;
+          this.fireTimer += this.fireInterval;
+          this._fireAt(player, projectiles, pattern);
+          this.patternIndex = (this.patternIndex + 1) % this.patterns.length;
+        }
       }
     }
 
-    _fireAt(player, projectiles) {
+    _fireAt(player, projectiles, pattern = 'aimed') {
       const dx = player.x - this.x;
       const dy = player.y - this.y;
       const baseAngle = Math.atan2(dy, dx);
-      const count = this.spreadCount;
 
+      if (pattern === 'fan') {
+        const fanAngles = [-0.28, 0, 0.28];
+        const fanSpeed = this.projectileSpeed * 1.08;
+        for (const offset of fanAngles) {
+          const angle = Math.PI / 2 + offset;
+          projectiles.push(
+            new window.Projectile(
+              this.x,
+              this.y + this.radius * 0.5,
+              Math.cos(angle) * fanSpeed,
+              Math.sin(angle) * fanSpeed
+            )
+          );
+        }
+        return;
+      }
+
+      const count = pattern === 'spread' ? this.spreadCount : 1;
       for (let i = 0; i < count; i += 1) {
         const offset = count === 1 ? 0 : (i - (count - 1) / 2) * this.spreadAngle;
         const angle = baseAngle + offset;

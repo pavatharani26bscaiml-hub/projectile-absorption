@@ -25,6 +25,8 @@
         patrolSpeed: 110,
         spreadCount: 2,
         spreadAngle: 0.2,
+        patterns: ['spread', 'fan', 'doubleTap'],
+        doubleTapDelay: 0.35,
         hasSwitches: true,
         switchPositions: [
           { x: 160, y: 270 },
