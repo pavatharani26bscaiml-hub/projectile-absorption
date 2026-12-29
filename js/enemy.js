@@ -11,11 +11,25 @@
       this.x = playWidth / 2;
       this.y = arenaInset + this.radius + 32;
 
+      this.maxHealth = enemy.maxHealth;
+      this.health = enemy.maxHealth;
+      this.hitFlashTimer = 0;
+
       this.fireInterval = enemy.fireInterval;
       this.fireTimer = enemy.initialDelay;
     }
 
+    takeDamage(amount = 1) {
+      this.health = Math.max(0, this.health - amount);
+      this.hitFlashTimer = window.GAME_CONFIG.enemy.hitFlashDuration;
+    }
+
     update(dt, player, projectiles) {
+      if (this.hitFlashTimer > 0) {
+        this.hitFlashTimer = Math.max(0, this.hitFlashTimer - dt);
+      }
+      if (this.health <= 0) return;
+
       this.fireTimer -= dt;
       if (this.fireTimer <= 0) {
         this.fireTimer += this.fireInterval;
@@ -58,8 +72,25 @@
       // Inner emitter core
       ctx.beginPath();
       ctx.arc(0, 0, radius * 0.35, 0, Math.PI * 2);
-      ctx.fillStyle = enemy.coreColor;
+      ctx.fillStyle = this.hitFlashTimer > 0 ? '#ffffff' : enemy.coreColor;
       ctx.fill();
+
+      // Health bar above enemy
+      const barWidth = 64;
+      const barHeight = 6;
+      const barX = -barWidth / 2;
+      const barY = -radius - 16;
+      const healthRatio = this.maxHealth > 0 ? this.health / this.maxHealth : 0;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.fillRect(barX, barY, barWidth, barHeight);
+
+      ctx.fillStyle = enemy.outlineColor;
+      ctx.fillRect(barX, barY, barWidth * healthRatio, barHeight);
+
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(barX, barY, barWidth, barHeight);
 
       ctx.restore();
     }

@@ -21,6 +21,8 @@
     },
     enemy: {
       radius: 22,
+      maxHealth: 5,
+      hitFlashDuration: 0.16,
       fireInterval: 1.4, // seconds between shots
       initialDelay: 0.6, // seconds before first shot
       hullColor: '#2a1829',
@@ -32,6 +34,12 @@
       speed: 260, // pixels per second
       color: '#fb7185',
       glowColor: 'rgba(244, 63, 94, 0.3)',
+    },
+    playerProjectile: {
+      radius: 7,
+      speed: 440, // pixels per second
+      color: '#fbbf24',
+      glowColor: 'rgba(251, 191, 36, 0.35)',
     },
     colors: {
       background: '#070a10',

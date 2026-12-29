@@ -38,8 +38,8 @@
       this.hitFlashTimer = window.GAME_CONFIG.player.hitFlashDuration;
     }
 
-    update(dt, input) {
-      const { player } = window.GAME_CONFIG;
+    update(dt, input, playerProjectiles) {
+      const { player, playerProjectile } = window.GAME_CONFIG;
 
       if (this.hitFlashTimer > 0) {
         this.hitFlashTimer = Math.max(0, this.hitFlashTimer - dt);
@@ -52,9 +52,16 @@
       }
 
       const spaceDown = input.isKeyDown('Space');
-      if (spaceDown && !this._spaceWasDown && this.absorbCooldownTimer <= 0) {
-        this.absorbTimer = player.absorbDuration;
-        this.absorbCooldownTimer = player.absorbCooldown;
+      if (spaceDown && !this._spaceWasDown) {
+        if (this.hasAbsorbed && playerProjectiles) {
+          playerProjectiles.push(
+            new window.Projectile(this.x, this.y - this.radius, 0, -playerProjectile.speed, 'player')
+          );
+          this.hasAbsorbed = false;
+        } else if (this.absorbCooldownTimer <= 0) {
+          this.absorbTimer = player.absorbDuration;
+          this.absorbCooldownTimer = player.absorbCooldown;
+        }
       }
       this._spaceWasDown = spaceDown;
 

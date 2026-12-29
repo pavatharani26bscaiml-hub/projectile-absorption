@@ -20,6 +20,7 @@
 
       // Active entities
       this.projectiles = [];
+      this.playerProjectiles = [];
     }
 
     /**
@@ -27,7 +28,7 @@
      */
     update(dt) {
       this.elapsedTime += dt;
-      this.player.update(dt, this.input);
+      this.player.update(dt, this.input, this.playerProjectiles);
       this.enemy.update(dt, this.player, this.projectiles);
 
       for (const proj of this.projectiles) {
@@ -44,8 +45,14 @@
       }
       this.projectiles = this.projectiles.filter((proj) => proj.active);
 
-      // Future phases:
-      // - Release / fire absorbed projectile back at enemy
+      for (const proj of this.playerProjectiles) {
+        proj.update(dt, this.width, this.height);
+        if (proj.active && this.enemy.health > 0 && this._isColliding(proj, this.enemy)) {
+          proj.active = false;
+          this.enemy.takeDamage(1);
+        }
+      }
+      this.playerProjectiles = this.playerProjectiles.filter((proj) => proj.active);
     }
 
     _isWithinRadius(proj, target, targetRadius) {
@@ -74,6 +81,9 @@
       this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
 
       for (const proj of this.projectiles) {
+        proj.render(ctx);
+      }
+      for (const proj of this.playerProjectiles) {
         proj.render(ctx);
       }
       this.enemy.render(ctx);
