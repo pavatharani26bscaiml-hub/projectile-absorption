@@ -32,11 +32,22 @@
 
       for (const proj of this.projectiles) {
         proj.update(dt, this.width, this.height);
+        if (proj.active && this._isColliding(proj, this.player)) {
+          proj.active = false;
+          this.player.onProjectileHit();
+        }
       }
       this.projectiles = this.projectiles.filter((proj) => proj.active);
 
       // Future phases:
-      // - Resolve collisions & absorption mechanics
+      // - Release / fire absorbed projectile back at enemy
+    }
+
+    _isColliding(a, b) {
+      const dx = a.x - b.x;
+      const dy = a.y - b.y;
+      const combinedRadius = a.radius + b.radius;
+      return dx * dx + dy * dy <= combinedRadius * combinedRadius;
     }
 
     /**

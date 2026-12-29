@@ -4,6 +4,7 @@
   const ctx = canvas.getContext('2d');
   const fpsEl = document.getElementById('hud-fps');
   const statusEl = document.getElementById('hud-status');
+  const absorbedEl = document.getElementById('hud-absorbed');
 
   const { logicalWidth, logicalHeight, maxDeltaSeconds } = window.GAME_CONFIG;
   const aspectRatio = logicalWidth / logicalHeight;
@@ -68,6 +69,10 @@
 
     if (statusEl) {
       statusEl.textContent = game.state.toUpperCase();
+    }
+
+    if (absorbedEl) {
+      absorbedEl.textContent = game.player.hasAbsorbed ? 'CARRYING: YES' : 'CARRYING: NO';
     }
 
     requestAnimationFrame(loop);

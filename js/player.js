@@ -17,9 +17,21 @@
       this.y = playHeight - arenaInset - this.radius - 28;
       this.vx = 0;
       this.vy = 0;
+
+      this.hasAbsorbed = false;
+      this.hitFlashTimer = 0;
+    }
+
+    onProjectileHit() {
+      this.hasAbsorbed = true;
+      this.hitFlashTimer = window.GAME_CONFIG.player.hitFlashDuration;
     }
 
     update(dt, input) {
+      if (this.hitFlashTimer > 0) {
+        this.hitFlashTimer = Math.max(0, this.hitFlashTimer - dt);
+      }
+
       let moveX = 0;
 
       if (input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA')) moveX -= 1;
@@ -59,8 +71,20 @@
       // Inner energy core
       ctx.beginPath();
       ctx.arc(0, 0, radius * 0.32, 0, Math.PI * 2);
-      ctx.fillStyle = player.coreColor;
+      ctx.fillStyle = this.hasAbsorbed ? player.absorbedColor : player.coreColor;
       ctx.fill();
+
+      // Brief hit/absorption ring effect
+      if (this.hitFlashTimer > 0) {
+        const progress = 1 - this.hitFlashTimer / player.hitFlashDuration;
+        const ringRadius = radius + 6 + progress * 18;
+        ctx.beginPath();
+        ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = player.hitFlashColor;
+        ctx.globalAlpha = 1 - progress;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
 
       ctx.restore();
     }
