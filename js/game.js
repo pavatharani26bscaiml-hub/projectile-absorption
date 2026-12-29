@@ -119,6 +119,30 @@
       }
       this.enemy.render(ctx);
       this.player.render(ctx);
+      this._renderStarterGuide(ctx, width);
+    }
+
+    _renderStarterGuide(ctx, width) {
+      if (this.elapsedTime > 14 || this.enemy.health < this.enemy.maxHealth) return;
+
+      const alpha = this.elapsedTime > 11 ? Math.max(0, (14 - this.elapsedTime) / 3) : 1;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '600 13px system-ui, -apple-system, sans-serif';
+      ctx.fillText('LEVEL 1 — STARTER STAGE', width / 2, 118);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '13px system-ui, -apple-system, sans-serif';
+      ctx.fillText(
+        'Press SPACE near an incoming shot to ABSORB it, then press SPACE again to FIRE back.',
+        width / 2,
+        138
+      );
+
+      ctx.restore();
     }
 
     _renderBackground(ctx, width, height, colors) {

@@ -12,9 +12,9 @@
     player: {
       radius: 20,
       maxHealth: 3,
-      absorbRadius: 38,
-      absorbDuration: 0.22,
-      absorbCooldown: 0.35,
+      absorbRadius: 42,
+      absorbDuration: 0.32,
+      absorbCooldown: 0.25,
       speed: 360,
       hitFlashDuration: 0.2,
       hullColor: '#1e293b',
@@ -29,15 +29,15 @@
       radius: 22,
       maxHealth: 5,
       hitFlashDuration: 0.16,
-      fireInterval: 1.4, // seconds between shots
-      initialDelay: 0.6, // seconds before first shot
+      fireInterval: 2.0, // generous starter interval
+      initialDelay: 1.2, // give player time to orient
       hullColor: '#2a1829',
       outlineColor: '#f43f5e',
       coreColor: '#fb7185',
     },
     projectile: {
       radius: 6,
-      speed: 260, // pixels per second
+      speed: 180, // slower starter projectiles
       color: '#fb7185',
       glowColor: 'rgba(244, 63, 94, 0.3)',
     },
