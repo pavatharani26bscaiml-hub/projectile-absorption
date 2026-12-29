@@ -32,7 +32,12 @@
 
       for (const proj of this.projectiles) {
         proj.update(dt, this.width, this.height);
-        if (proj.active && this._isColliding(proj, this.player)) {
+        if (!proj.active) continue;
+
+        if (this.player.isAbsorbing && this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)) {
+          proj.active = false;
+          this.player.onAbsorbSuccess();
+        } else if (this._isColliding(proj, this.player)) {
           proj.active = false;
           this.player.onProjectileHit();
         }
@@ -41,6 +46,13 @@
 
       // Future phases:
       // - Release / fire absorbed projectile back at enemy
+    }
+
+    _isWithinRadius(proj, target, targetRadius) {
+      const dx = proj.x - target.x;
+      const dy = proj.y - target.y;
+      const combinedRadius = proj.radius + targetRadius;
+      return dx * dx + dy * dy <= combinedRadius * combinedRadius;
     }
 
     _isColliding(a, b) {

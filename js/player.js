@@ -20,17 +20,43 @@
 
       this.hasAbsorbed = false;
       this.hitFlashTimer = 0;
+      this.absorbTimer = 0;
+      this.absorbCooldownTimer = 0;
+      this._spaceWasDown = false;
+    }
+
+    get isAbsorbing() {
+      return this.absorbTimer > 0;
+    }
+
+    onAbsorbSuccess() {
+      this.hasAbsorbed = true;
+      this.absorbTimer = 0;
     }
 
     onProjectileHit() {
-      this.hasAbsorbed = true;
       this.hitFlashTimer = window.GAME_CONFIG.player.hitFlashDuration;
     }
 
     update(dt, input) {
+      const { player } = window.GAME_CONFIG;
+
       if (this.hitFlashTimer > 0) {
         this.hitFlashTimer = Math.max(0, this.hitFlashTimer - dt);
       }
+      if (this.absorbTimer > 0) {
+        this.absorbTimer = Math.max(0, this.absorbTimer - dt);
+      }
+      if (this.absorbCooldownTimer > 0) {
+        this.absorbCooldownTimer = Math.max(0, this.absorbCooldownTimer - dt);
+      }
+
+      const spaceDown = input.isKeyDown('Space');
+      if (spaceDown && !this._spaceWasDown && this.absorbCooldownTimer <= 0) {
+        this.absorbTimer = player.absorbDuration;
+        this.absorbCooldownTimer = player.absorbCooldown;
+      }
+      this._spaceWasDown = spaceDown;
 
       let moveX = 0;
 
@@ -48,11 +74,11 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Subtle outer absorption aura
+      // Subtle outer absorption aura (brighter when actively absorbing)
       ctx.beginPath();
-      ctx.arc(0, 0, radius + 6, 0, Math.PI * 2);
-      ctx.strokeStyle = player.auraColor;
-      ctx.lineWidth = 2;
+      ctx.arc(0, 0, this.isAbsorbing ? player.absorbRadius : radius + 6, 0, Math.PI * 2);
+      ctx.strokeStyle = this.isAbsorbing ? player.absorbRingColor : player.auraColor;
+      ctx.lineWidth = this.isAbsorbing ? 3 : 2;
       ctx.stroke();
 
       // Main chevron/hull shape

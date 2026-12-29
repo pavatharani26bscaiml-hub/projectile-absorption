@@ -6,13 +6,17 @@
     maxDeltaSeconds: 0.05,
     player: {
       radius: 20,
+      absorbRadius: 38,
+      absorbDuration: 0.22,
+      absorbCooldown: 0.35,
       speed: 360,
       hitFlashDuration: 0.2,
       hullColor: '#1e293b',
       outlineColor: '#38bdf8',
       coreColor: '#7dd3fc',
       auraColor: 'rgba(56, 189, 248, 0.35)',
-      absorbedColor: '#fb7185',
+      absorbRingColor: 'rgba(56, 189, 248, 0.85)',
+      absorbedColor: '#fbbf24',
       hitFlashColor: 'rgba(251, 113, 133, 0.75)',
     },
     enemy: {
