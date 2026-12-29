@@ -12,6 +12,20 @@
       coreColor: '#7dd3fc',
       auraColor: 'rgba(56, 189, 248, 0.35)',
     },
+    enemy: {
+      radius: 22,
+      fireInterval: 1.4, // seconds between shots
+      initialDelay: 0.6, // seconds before first shot
+      hullColor: '#2a1829',
+      outlineColor: '#f43f5e',
+      coreColor: '#fb7185',
+    },
+    projectile: {
+      radius: 6,
+      speed: 260, // pixels per second
+      color: '#fb7185',
+      glowColor: 'rgba(244, 63, 94, 0.3)',
+    },
     colors: {
       background: '#070a10',
       backgroundEdge: '#04060a',

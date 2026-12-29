@@ -16,9 +16,9 @@
       this.elapsedTime = 0;
 
       this.player = new window.Player(this.width, this.height);
+      this.enemy = new window.Enemy(this.width);
 
-      // Placeholder collections for future phases
-      this.entities = [];
+      // Active entities
       this.projectiles = [];
     }
 
@@ -28,9 +28,14 @@
     update(dt) {
       this.elapsedTime += dt;
       this.player.update(dt, this.input);
+      this.enemy.update(dt, this.player, this.projectiles);
+
+      for (const proj of this.projectiles) {
+        proj.update(dt, this.width, this.height);
+      }
+      this.projectiles = this.projectiles.filter((proj) => proj.active);
 
       // Future phases:
-      // - Spawn and update projectiles
       // - Resolve collisions & absorption mechanics
     }
 
@@ -44,6 +49,11 @@
       this._renderBackground(ctx, width, height, colors);
       this._renderGrid(ctx, width, height, colors.grid);
       this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
+
+      for (const proj of this.projectiles) {
+        proj.render(ctx);
+      }
+      this.enemy.render(ctx);
       this.player.render(ctx);
     }
 
