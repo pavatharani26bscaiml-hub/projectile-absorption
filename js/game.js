@@ -52,6 +52,16 @@
       }
     }
 
+    togglePause() {
+      if (this.state === 'playing') {
+        this.state = 'paused';
+        this.resultTitle = 'PAUSED';
+        this.resultMessage = 'Press P or Esc to resume.';
+      } else if (this.state === 'paused') {
+        this.state = 'playing';
+      }
+    }
+
     /**
      * Advance simulation by dt seconds.
      */

@@ -125,14 +125,24 @@
       ctx.fillStyle = this.hasAbsorbed ? player.absorbedColor : player.coreColor;
       ctx.fill();
 
-      // Orbiting charge indicator while storing a projectile
+      // Orbiting charge indicator + diamond emblem while storing a projectile
       if (this.hasAbsorbed) {
         const orbitAngle = this.chargePulseTime * 4;
         const ox = Math.cos(orbitAngle) * (radius + 10);
         const oy = Math.sin(orbitAngle) * (radius + 10);
         ctx.beginPath();
-        ctx.arc(ox, oy, 3.5, 0, Math.PI * 2);
+        ctx.arc(ox, oy, 4, 0, Math.PI * 2);
         ctx.fillStyle = player.absorbedColor;
+        ctx.fill();
+
+        // Inner diamond emblem (non-color charge indicator)
+        ctx.beginPath();
+        ctx.moveTo(0, -6);
+        ctx.lineTo(6, 0);
+        ctx.lineTo(0, 6);
+        ctx.lineTo(-6, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#070a10';
         ctx.fill();
       }
 

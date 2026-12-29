@@ -7,6 +7,7 @@
   const absorbedEl = document.getElementById('hud-absorbed');
   const capacityEl = document.getElementById('hud-capacity');
   const timeEl = document.getElementById('hud-time');
+  const pauseBtn = document.getElementById('pause-btn');
   const overlayEl = document.getElementById('gameover-overlay');
   const overlayTitleEl = document.getElementById('gameover-title');
   const overlayMessageEl = document.getElementById('gameover-message');
@@ -48,6 +49,24 @@
 
   const input = new window.InputHandler(canvas);
   const game = new window.Game(canvas, ctx, input);
+
+  if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      game.togglePause();
+    });
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (event.code === 'KeyP' || event.code === 'Escape') {
+      game.togglePause();
+    } else if (event.code === 'Enter') {
+      if (game.state === 'levelcomplete') {
+        game.nextLevel();
+      } else if (game.state === 'gameover') {
+        game.reset();
+      }
+    }
+  });
 
   if (nextLevelBtn) {
     nextLevelBtn.addEventListener('click', () => {
@@ -105,7 +124,25 @@
             ? `Score: ${game.score}`
             : `Final Score: ${game.score}`;
         }
-        if (nextLevelBtn) {
+        if (pauseBtn) {
+    pauseBtn.addEventListener('click', () => {
+      game.togglePause();
+    });
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (event.code === 'KeyP' || event.code === 'Escape') {
+      game.togglePause();
+    } else if (event.code === 'Enter') {
+      if (game.state === 'levelcomplete') {
+        game.nextLevel();
+      } else if (game.state === 'gameover') {
+        game.reset();
+      }
+    }
+  });
+
+  if (nextLevelBtn) {
           nextLevelBtn.classList.toggle('hidden', !isLevelComplete);
           nextLevelBtn.textContent = `Continue to Level ${game.level + 1}`;
         }

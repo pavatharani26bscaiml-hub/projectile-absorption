@@ -40,17 +40,23 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Inner node
+      // Inner node with non-color icon
       ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.42, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius * 0.48, 0, Math.PI * 2);
       ctx.fillStyle = activated ? '#34d399' : '#64748b';
       ctx.fill();
 
-      // Visible state label
-      ctx.fillStyle = activated ? '#34d399' : '#94a3b8';
-      ctx.font = '600 10px system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = '#070a10';
+      ctx.font = '700 11px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(activated ? 'ACTIVE' : 'LOCKED', 0, radius + 14);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(activated ? '✓' : '×', 0, 0.5);
+
+      // Visible state label
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = activated ? '#34d399' : '#cbd5e1';
+      ctx.font = '700 11px system-ui, -apple-system, sans-serif';
+      ctx.fillText(activated ? 'ACTIVE' : 'LOCKED', 0, radius + 15);
 
       ctx.restore();
     }
