@@ -32,6 +32,14 @@
 
     <div class="canvas-wrapper">
       <canvas id="game-canvas" aria-label="Projectile Absorption game canvas"></canvas>
+      <div id="gameover-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+        <div class="overlay__card">
+          <h2 id="gameover-title" class="overlay__title">GAME OVER</h2>
+          <p id="gameover-message" class="overlay__message">Result message</p>
+          <p id="gameover-score" class="overlay__score">Final Score: 0</p>
+          <button id="restart-btn" class="overlay__button" type="button">Restart</button>
+        </div>
+      </div>
     </div>
 
     <footer class="controls-hint" aria-label="Controls">

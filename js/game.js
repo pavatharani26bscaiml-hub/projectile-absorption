@@ -12,16 +12,20 @@
       this.width = window.GAME_CONFIG.logicalWidth;
       this.height = window.GAME_CONFIG.logicalHeight;
 
-      this.state = 'ready'; // 'ready' | 'playing' | 'paused' | 'gameover'
+      this.sfx = new window.SoundFX();
+      this.reset();
+    }
+
+    reset() {
+      this.state = 'playing'; // 'playing' | 'gameover'
       this.elapsedTime = 0;
       this.score = 0;
       this.timeRemaining = window.GAME_CONFIG.roundDuration;
+      this.resultTitle = '';
+      this.resultMessage = '';
 
       this.player = new window.Player(this.width, this.height);
       this.enemy = new window.Enemy(this.width);
-      this.sfx = new window.SoundFX();
-
-      // Active entities
       this.projectiles = [];
       this.playerProjectiles = [];
     }
@@ -30,6 +34,8 @@
      * Advance simulation by dt seconds.
      */
     update(dt) {
+      if (this.state !== 'playing') return;
+
       const { scoring } = window.GAME_CONFIG;
 
       this.elapsedTime += dt;
@@ -64,6 +70,20 @@
         }
       }
       this.playerProjectiles = this.playerProjectiles.filter((proj) => proj.active);
+
+      if (this.enemy.health <= 0) {
+        this._endGame('VICTORY', 'Enemy defeated!');
+      } else if (this.player.health <= 0) {
+        this._endGame('DEFEAT', 'You ran out of health.');
+      } else if (this.timeRemaining <= 0) {
+        this._endGame('TIME UP', 'Time ran out.');
+      }
+    }
+
+    _endGame(title, message) {
+      this.state = 'gameover';
+      this.resultTitle = title;
+      this.resultMessage = message;
     }
 
     _isWithinRadius(proj, target, targetRadius) {

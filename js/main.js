@@ -6,6 +6,11 @@
   const healthEl = document.getElementById('hud-health');
   const absorbedEl = document.getElementById('hud-absorbed');
   const timeEl = document.getElementById('hud-time');
+  const overlayEl = document.getElementById('gameover-overlay');
+  const overlayTitleEl = document.getElementById('gameover-title');
+  const overlayMessageEl = document.getElementById('gameover-message');
+  const overlayScoreEl = document.getElementById('gameover-score');
+  const restartBtn = document.getElementById('restart-btn');
 
   const { logicalWidth, logicalHeight, maxDeltaSeconds } = window.GAME_CONFIG;
   const aspectRatio = logicalWidth / logicalHeight;
@@ -42,6 +47,13 @@
   const input = new window.InputHandler(canvas);
   const game = new window.Game(canvas, ctx, input);
 
+  if (restartBtn) {
+    restartBtn.addEventListener('click', () => {
+      game.reset();
+      if (overlayEl) overlayEl.classList.add('hidden');
+    });
+  }
+
   let lastTimestamp = performance.now();
 
   function loop(timestamp) {
@@ -66,6 +78,16 @@
     }
     if (timeEl) {
       timeEl.textContent = `${Math.ceil(game.timeRemaining)}s`;
+    }
+
+    if (overlayEl) {
+      const isGameOver = game.state === 'gameover';
+      overlayEl.classList.toggle('hidden', !isGameOver);
+      if (isGameOver) {
+        if (overlayTitleEl) overlayTitleEl.textContent = game.resultTitle;
+        if (overlayMessageEl) overlayMessageEl.textContent = game.resultMessage;
+        if (overlayScoreEl) overlayScoreEl.textContent = `Final Score: ${game.score}`;
+      }
     }
 
     requestAnimationFrame(loop);
