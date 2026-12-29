@@ -31,6 +31,13 @@
           { x: 800, y: 270 },
         ],
         absorbCap: 14,
+        enemyVariant: 'warden',
+        theme: {
+          backgroundCenter: '#1b1026',
+          backgroundEdge: '#07040c',
+          grid: 'rgba(244, 63, 94, 0.08)',
+          arenaBorder: 'rgba(244, 63, 94, 0.35)',
+        },
       },
     },
     scoring: {

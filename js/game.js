@@ -191,10 +191,11 @@
     render() {
       const { ctx, width, height } = this;
       const { colors } = window.GAME_CONFIG;
+      const theme = (this.levelConfig && this.levelConfig.theme) || colors;
 
-      this._renderBackground(ctx, width, height, colors);
-      this._renderGrid(ctx, width, height, colors.grid);
-      this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
+      this._renderBackground(ctx, width, height, theme);
+      this._renderGrid(ctx, width, height, theme.grid);
+      this._renderPlayAreaBorder(ctx, width, height, theme.arenaBorder);
       this._renderBarrier(ctx, width);
 
       for (const sw of this.switches) {
@@ -212,24 +213,38 @@
     }
 
     _renderStarterGuide(ctx, width) {
-      if (this.level !== 1 || this.elapsedTime > 14 || this.enemy.health < this.enemy.maxHealth) return;
+      if (this.elapsedTime > 14 || this.enemy.health < this.enemy.maxHealth) return;
 
       const alpha = this.elapsedTime > 11 ? Math.max(0, (14 - this.elapsedTime) / 3) : 1;
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.textAlign = 'center';
 
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '600 13px system-ui, -apple-system, sans-serif';
-      ctx.fillText('LEVEL 1 — STARTER STAGE', width / 2, 118);
+      if (this.level === 1) {
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '600 13px system-ui, -apple-system, sans-serif';
+        ctx.fillText('LEVEL 1 — STARTER STAGE', width / 2, 118);
 
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '13px system-ui, -apple-system, sans-serif';
-      ctx.fillText(
-        'Press SPACE near an incoming shot to ABSORB it, then press SPACE again to FIRE back.',
-        width / 2,
-        138
-      );
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '13px system-ui, -apple-system, sans-serif';
+        ctx.fillText(
+          'Press SPACE near an incoming shot to ABSORB it, then press SPACE again to FIRE back.',
+          width / 2,
+          138
+        );
+      } else if (this.level === 2) {
+        ctx.fillStyle = '#fb7185';
+        ctx.font = '600 13px system-ui, -apple-system, sans-serif';
+        ctx.fillText('LEVEL 2 — ESCALATION', width / 2, 118);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '13px system-ui, -apple-system, sans-serif';
+        ctx.fillText(
+          'Hit both switches to unlock the barrier. Watch your absorption capacity!',
+          width / 2,
+          138
+        );
+      }
 
       ctx.restore();
     }

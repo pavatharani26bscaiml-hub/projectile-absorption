@@ -24,6 +24,7 @@
       this.patrolDir = 1;
       this.spreadCount = (levelConfig && levelConfig.spreadCount) || 1;
       this.spreadAngle = (levelConfig && levelConfig.spreadAngle) || 0;
+      this.variant = (levelConfig && levelConfig.enemyVariant) || 'standard';
     }
 
     stun(duration = 2.5) {
@@ -87,18 +88,35 @@
       ctx.save();
       ctx.translate(x, y);
 
-      // Outer diamond hull
-      ctx.beginPath();
-      ctx.moveTo(0, -radius);
-      ctx.lineTo(radius, 0);
-      ctx.lineTo(0, radius);
-      ctx.lineTo(-radius, 0);
-      ctx.closePath();
-      ctx.fillStyle = enemy.hullColor;
-      ctx.fill();
-      ctx.strokeStyle = enemy.outlineColor;
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      if (this.variant === 'warden') {
+        // Level 2 armored twin-wing hull
+        ctx.beginPath();
+        ctx.moveTo(0, -radius * 1.05);
+        ctx.lineTo(radius * 1.35, -radius * 0.25);
+        ctx.lineTo(radius * 0.95, radius * 0.85);
+        ctx.lineTo(0, radius * 0.55);
+        ctx.lineTo(-radius * 0.95, radius * 0.85);
+        ctx.lineTo(-radius * 1.35, -radius * 0.25);
+        ctx.closePath();
+        ctx.fillStyle = '#31102f';
+        ctx.fill();
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      } else {
+        // Level 1 outer diamond hull
+        ctx.beginPath();
+        ctx.moveTo(0, -radius);
+        ctx.lineTo(radius, 0);
+        ctx.lineTo(0, radius);
+        ctx.lineTo(-radius, 0);
+        ctx.closePath();
+        ctx.fillStyle = enemy.hullColor;
+        ctx.fill();
+        ctx.strokeStyle = enemy.outlineColor;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
 
       // Inner emitter core
       ctx.beginPath();
