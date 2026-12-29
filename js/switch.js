@@ -56,7 +56,7 @@
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = activated ? '#34d399' : '#cbd5e1';
       ctx.font = '700 11px system-ui, -apple-system, sans-serif';
-      ctx.fillText(activated ? 'ACTIVE' : 'LOCKED', 0, radius + 15);
+      ctx.fillText(activated ? 'ON' : 'OFF', 0, radius + 15);
 
       ctx.restore();
     }
