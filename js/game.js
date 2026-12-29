@@ -95,6 +95,7 @@
 
         if (
           this.player.isAbsorbing &&
+          !this.player.hasAbsorbed &&
           this.absorbsRemaining > 0 &&
           this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)
         ) {
