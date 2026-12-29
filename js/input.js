@@ -25,6 +25,11 @@
         this.keys.delete(event.code);
       });
 
+      window.addEventListener('blur', () => {
+        this.keys.clear();
+        this.pointer.isDown = false;
+      });
+
       this.canvas.addEventListener('pointermove', (event) => {
         const rect = this.canvas.getBoundingClientRect();
         const scaleX = window.GAME_CONFIG.logicalWidth / rect.width;
