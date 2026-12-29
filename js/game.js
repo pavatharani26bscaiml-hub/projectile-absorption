@@ -15,6 +15,8 @@
       this.state = 'ready'; // 'ready' | 'playing' | 'paused' | 'gameover'
       this.elapsedTime = 0;
 
+      this.player = new window.Player(this.width, this.height);
+
       // Placeholder collections for future phases
       this.entities = [];
       this.projectiles = [];
@@ -25,9 +27,9 @@
      */
     update(dt) {
       this.elapsedTime += dt;
+      this.player.update(dt, this.input);
 
       // Future phases:
-      // - Handle player / absorber movement & shield/absorption state
       // - Spawn and update projectiles
       // - Resolve collisions & absorption mechanics
     }
@@ -42,7 +44,7 @@
       this._renderBackground(ctx, width, height, colors);
       this._renderGrid(ctx, width, height, colors.grid);
       this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
-      this._renderCenterCore(ctx, width / 2, height / 2, colors);
+      this.player.render(ctx);
     }
 
     _renderBackground(ctx, width, height, colors) {

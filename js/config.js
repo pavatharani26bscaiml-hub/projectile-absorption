@@ -2,7 +2,16 @@
   const GAME_CONFIG = {
     logicalWidth: 960,
     logicalHeight: 600,
+    arenaInset: 16,
     maxDeltaSeconds: 0.05,
+    player: {
+      radius: 20,
+      speed: 360,
+      hullColor: '#1e293b',
+      outlineColor: '#38bdf8',
+      coreColor: '#7dd3fc',
+      auraColor: 'rgba(56, 189, 248, 0.35)',
+    },
     colors: {
       background: '#070a10',
       backgroundEdge: '#04060a',
