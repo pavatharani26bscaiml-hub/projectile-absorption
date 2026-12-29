@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projectile Absorption</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <h1 class="hud__title">Projectile Absorption</h1>
+      <div class="hud__stats">
+        <span id="hud-status" class="hud__badge">READY</span>
+        <span id="hud-fps" class="hud__fps">60 FPS</span>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <canvas id="game-canvas" aria-label="Projectile Absorption game canvas"></canvas>
+    </div>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/input.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
