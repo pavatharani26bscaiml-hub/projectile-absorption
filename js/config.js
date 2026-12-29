@@ -23,6 +23,7 @@
         spreadCount: 2,
         spreadAngle: 0.22,
         hasSwitches: true,
+        absorbCap: 12,
       },
     },
     scoring: {

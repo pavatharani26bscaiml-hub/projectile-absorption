@@ -44,6 +44,8 @@
         : [];
       this.barrierY = this.height * 0.28;
       this.barrierOpen = !levelConfig.hasSwitches;
+      this.absorbCap = levelConfig.absorbCap || null;
+      this.absorbsRemaining = this.absorbCap !== null ? this.absorbCap : Infinity;
     }
 
     nextLevel() {
@@ -77,8 +79,13 @@
         proj.update(dt, this.width, this.height);
         if (!proj.active) continue;
 
-        if (this.player.isAbsorbing && this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)) {
+        if (
+          this.player.isAbsorbing &&
+          this.absorbsRemaining > 0 &&
+          this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)
+        ) {
           proj.active = false;
+          this.absorbsRemaining -= 1;
           this.score += scoring.absorb;
           this.player.onAbsorbSuccess();
           this.sfx.playAbsorb();
@@ -135,6 +142,12 @@
         this._endGame('DEFEAT', 'You ran out of health.');
       } else if (this.timeRemaining <= 0) {
         this._endGame('TIME UP', 'Time ran out.');
+      } else if (
+        this.absorbsRemaining <= 0 &&
+        !this.player.hasAbsorbed &&
+        this.playerProjectiles.length === 0
+      ) {
+        this._endGame('OUT OF CAPACITY', 'No absorbs remaining to defeat the enemy.');
       }
     }
 

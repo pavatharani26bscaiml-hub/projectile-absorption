@@ -5,6 +5,7 @@
   const scoreEl = document.getElementById('hud-score');
   const healthEl = document.getElementById('hud-health');
   const absorbedEl = document.getElementById('hud-absorbed');
+  const capacityEl = document.getElementById('hud-capacity');
   const timeEl = document.getElementById('hud-time');
   const overlayEl = document.getElementById('gameover-overlay');
   const overlayTitleEl = document.getElementById('gameover-title');
@@ -83,6 +84,10 @@
     if (absorbedEl) {
       absorbedEl.textContent = game.player.hasAbsorbed ? 'CHARGED' : 'EMPTY';
       absorbedEl.classList.toggle('hud__badge--charged', game.player.hasAbsorbed);
+    }
+    if (capacityEl) {
+      capacityEl.textContent =
+        game.absorbCap !== null ? `${game.absorbsRemaining} / ${game.absorbCap}` : '∞';
     }
     if (timeEl) {
       timeEl.textContent = `${Math.ceil(game.timeRemaining)}s`;
