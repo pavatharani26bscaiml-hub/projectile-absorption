@@ -5,6 +5,9 @@
     maxDeltaSeconds: 0.05,
     colors: {
       background: '#070a10',
+      backgroundEdge: '#04060a',
+      backgroundCenter: '#0d1524',
+      arenaBorder: 'rgba(56, 189, 248, 0.28)',
       grid: 'rgba(56, 189, 248, 0.06)',
       core: '#38bdf8',
       coreGlow: 'rgba(56, 189, 248, 0.25)',

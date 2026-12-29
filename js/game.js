@@ -39,12 +39,31 @@
       const { ctx, width, height } = this;
       const { colors } = window.GAME_CONFIG;
 
-      // Clear frame
-      ctx.fillStyle = colors.background;
-      ctx.fillRect(0, 0, width, height);
-
+      this._renderBackground(ctx, width, height, colors);
       this._renderGrid(ctx, width, height, colors.grid);
+      this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
       this._renderCenterCore(ctx, width / 2, height / 2, colors);
+    }
+
+    _renderBackground(ctx, width, height, colors) {
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.max(width, height) * 0.65;
+      const gradient = ctx.createRadialGradient(cx, cy, 40, cx, cy, radius);
+      gradient.addColorStop(0, colors.backgroundCenter);
+      gradient.addColorStop(1, colors.backgroundEdge);
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    _renderPlayAreaBorder(ctx, width, height, borderColor) {
+      const inset = 16;
+      ctx.save();
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(inset, inset, width - inset * 2, height - inset * 2);
+      ctx.restore();
     }
 
     _renderGrid(ctx, width, height, gridColor) {
