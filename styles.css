@@ -55,9 +55,28 @@ body {
 .hud__stats {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 18px;
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+.hud__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.hud__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .hud__badge {
@@ -70,10 +89,9 @@ body {
   letter-spacing: 0.05em;
 }
 
-.hud__fps {
-  font-variant-numeric: tabular-nums;
-  min-width: 54px;
-  text-align: right;
+.hud__badge--charged {
+  background-color: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
 }
 
 .canvas-wrapper {

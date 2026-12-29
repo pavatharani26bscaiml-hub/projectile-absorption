@@ -2,9 +2,10 @@
   const canvas = document.getElementById('game-canvas');
   const wrapper = canvas.parentElement;
   const ctx = canvas.getContext('2d');
-  const fpsEl = document.getElementById('hud-fps');
-  const statusEl = document.getElementById('hud-status');
+  const scoreEl = document.getElementById('hud-score');
+  const healthEl = document.getElementById('hud-health');
   const absorbedEl = document.getElementById('hud-absorbed');
+  const timeEl = document.getElementById('hud-time');
 
   const { logicalWidth, logicalHeight, maxDeltaSeconds } = window.GAME_CONFIG;
   const aspectRatio = logicalWidth / logicalHeight;
@@ -42,8 +43,6 @@
   const game = new window.Game(canvas, ctx, input);
 
   let lastTimestamp = performance.now();
-  let fpsAccumulator = 0;
-  let frameCount = 0;
 
   function loop(timestamp) {
     const rawDt = (timestamp - lastTimestamp) / 1000;
@@ -55,24 +54,18 @@
     game.update(dt);
     game.render();
 
-    // Update FPS readout every 0.5s
-    fpsAccumulator += rawDt;
-    frameCount += 1;
-    if (fpsAccumulator >= 0.5) {
-      const fps = Math.round(frameCount / fpsAccumulator);
-      if (fpsEl) {
-        fpsEl.textContent = `${fps} FPS`;
-      }
-      fpsAccumulator = 0;
-      frameCount = 0;
+    if (scoreEl) {
+      scoreEl.textContent = String(game.score);
     }
-
-    if (statusEl) {
-      statusEl.textContent = game.state.toUpperCase();
+    if (healthEl) {
+      healthEl.textContent = `${game.player.health} / ${game.player.maxHealth}`;
     }
-
     if (absorbedEl) {
-      absorbedEl.textContent = game.player.hasAbsorbed ? 'CARRYING: YES' : 'CARRYING: NO';
+      absorbedEl.textContent = game.player.hasAbsorbed ? 'CHARGED' : 'EMPTY';
+      absorbedEl.classList.toggle('hud__badge--charged', game.player.hasAbsorbed);
+    }
+    if (timeEl) {
+      timeEl.textContent = `${Math.ceil(game.timeRemaining)}s`;
     }
 
     requestAnimationFrame(loop);

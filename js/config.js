@@ -4,8 +4,14 @@
     logicalHeight: 600,
     arenaInset: 16,
     maxDeltaSeconds: 0.05,
+    roundDuration: 60,
+    scoring: {
+      absorb: 25,
+      enemyHit: 100,
+    },
     player: {
       radius: 20,
+      maxHealth: 3,
       absorbRadius: 38,
       absorbDuration: 0.22,
       absorbCooldown: 0.35,

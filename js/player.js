@@ -7,6 +7,8 @@
       const { arenaInset, player } = window.GAME_CONFIG;
 
       this.radius = player.radius;
+      this.maxHealth = player.maxHealth;
+      this.health = player.maxHealth;
       this.speed = player.speed;
       this.minX = arenaInset + this.radius + 4;
       this.maxX = playWidth - arenaInset - this.radius - 4;
@@ -39,6 +41,7 @@
     }
 
     onProjectileHit() {
+      this.health = Math.max(0, this.health - 1);
       this.hitFlashTimer = window.GAME_CONFIG.player.hitFlashDuration;
     }
 

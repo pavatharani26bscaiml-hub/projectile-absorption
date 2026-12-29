@@ -14,6 +14,8 @@
 
       this.state = 'ready'; // 'ready' | 'playing' | 'paused' | 'gameover'
       this.elapsedTime = 0;
+      this.score = 0;
+      this.timeRemaining = window.GAME_CONFIG.roundDuration;
 
       this.player = new window.Player(this.width, this.height);
       this.enemy = new window.Enemy(this.width);
@@ -28,7 +30,10 @@
      * Advance simulation by dt seconds.
      */
     update(dt) {
+      const { scoring } = window.GAME_CONFIG;
+
       this.elapsedTime += dt;
+      this.timeRemaining = Math.max(0, this.timeRemaining - dt);
       this.player.update(dt, this.input, this.playerProjectiles, this.sfx);
       this.enemy.update(dt, this.player, this.projectiles);
 
@@ -38,6 +43,7 @@
 
         if (this.player.isAbsorbing && this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)) {
           proj.active = false;
+          this.score += scoring.absorb;
           this.player.onAbsorbSuccess();
           this.sfx.playAbsorb();
         } else if (this._isColliding(proj, this.player)) {
@@ -52,6 +58,7 @@
         proj.update(dt, this.width, this.height);
         if (proj.active && this.enemy.health > 0 && this._isColliding(proj, this.enemy)) {
           proj.active = false;
+          this.score += scoring.enemyHit;
           this.enemy.takeDamage(1);
           this.sfx.playEnemyHit();
         }

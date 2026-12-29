@@ -11,9 +11,22 @@
     <header class="hud">
       <h1 class="hud__title">Projectile Absorption</h1>
       <div class="hud__stats">
-        <span id="hud-absorbed" class="hud__badge">CARRYING: NO</span>
-        <span id="hud-status" class="hud__badge">READY</span>
-        <span id="hud-fps" class="hud__fps">60 FPS</span>
+        <div class="hud__item">
+          <span class="hud__label">SCORE</span>
+          <span id="hud-score" class="hud__value">0</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">HEALTH</span>
+          <span id="hud-health" class="hud__value">3 / 3</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">CHARGE</span>
+          <span id="hud-absorbed" class="hud__badge">EMPTY</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">TIME</span>
+          <span id="hud-time" class="hud__value">60s</span>
+        </div>
       </div>
     </header>
 
