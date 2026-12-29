@@ -36,6 +36,12 @@
       this.enemy = new window.Enemy(this.width, levelConfig);
       this.projectiles = [];
       this.playerProjectiles = [];
+      this.switches = levelConfig.hasSwitches
+        ? [
+            new window.EnvSwitch(120, this.height * 0.45),
+            new window.EnvSwitch(this.width - 120, this.height * 0.45),
+          ]
+        : [];
     }
 
     nextLevel() {
@@ -58,7 +64,13 @@
       this.timeRemaining = Math.max(0, this.timeRemaining - dt);
       this.player.update(dt, this.input, this.playerProjectiles, this.sfx);
       this.enemy.update(dt, this.player, this.projectiles);
+      for (const sw of this.switches) {
+        sw.update(dt);
+      }
 
+      for (const sw of this.switches) {
+        sw.render(ctx);
+      }
       for (const proj of this.projectiles) {
         proj.update(dt, this.width, this.height);
         if (!proj.active) continue;
@@ -78,6 +90,24 @@
 
       for (const proj of this.playerProjectiles) {
         proj.update(dt, this.width, this.height);
+        if (!proj.active) continue;
+
+        for (const sw of this.switches) {
+          if (!sw.activated && this._isColliding(proj, sw)) {
+            proj.active = false;
+            sw.activate();
+            this.score += 50;
+            this.sfx.playAbsorb();
+            if (this.switches.every((s) => s.activated)) {
+              this.enemy.stun(2.5);
+              this.enemy.takeDamage(2);
+              this.sfx.playEnemyHit();
+              for (const s of this.switches) s.reset();
+            }
+            break;
+          }
+        }
+
         if (proj.active && this.enemy.health > 0 && this._isColliding(proj, this.enemy)) {
           proj.active = false;
           this.score += scoring.enemyHit;
@@ -133,6 +163,9 @@
       this._renderGrid(ctx, width, height, colors.grid);
       this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
 
+      for (const sw of this.switches) {
+        sw.render(ctx);
+      }
       for (const proj of this.projectiles) {
         proj.render(ctx);
       }

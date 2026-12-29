@@ -8,16 +8,26 @@
       const { arenaInset, enemy, projectile } = window.GAME_CONFIG;
 
       this.radius = enemy.radius;
+      this.playWidth = playWidth;
       this.x = playWidth / 2;
       this.y = arenaInset + this.radius + 32;
 
       this.maxHealth = (levelConfig && levelConfig.enemyHealth) || enemy.maxHealth;
       this.health = this.maxHealth;
       this.hitFlashTimer = 0;
+      this.stunTimer = 0;
 
       this.fireInterval = (levelConfig && levelConfig.fireInterval) || enemy.fireInterval;
       this.fireTimer = (levelConfig && levelConfig.initialDelay) || enemy.initialDelay;
       this.projectileSpeed = (levelConfig && levelConfig.projectileSpeed) || projectile.speed;
+      this.patrolSpeed = (levelConfig && levelConfig.patrolSpeed) || 0;
+      this.patrolDir = 1;
+      this.spreadCount = (levelConfig && levelConfig.spreadCount) || 1;
+      this.spreadAngle = (levelConfig && levelConfig.spreadAngle) || 0;
+    }
+
+    stun(duration = 2.5) {
+      this.stunTimer = Math.max(this.stunTimer, duration);
     }
 
     takeDamage(amount = 1) {
@@ -31,6 +41,23 @@
       }
       if (this.health <= 0) return;
 
+      if (this.stunTimer > 0) {
+        this.stunTimer = Math.max(0, this.stunTimer - dt);
+        return;
+      }
+
+      if (this.patrolSpeed > 0) {
+        const margin = window.GAME_CONFIG.arenaInset + this.radius + 48;
+        this.x += this.patrolSpeed * this.patrolDir * dt;
+        if (this.x <= margin) {
+          this.x = margin;
+          this.patrolDir = 1;
+        } else if (this.x >= this.playWidth - margin) {
+          this.x = this.playWidth - margin;
+          this.patrolDir = -1;
+        }
+      }
+
       this.fireTimer -= dt;
       if (this.fireTimer <= 0) {
         this.fireTimer += this.fireInterval;
@@ -41,12 +68,16 @@
     _fireAt(player, projectiles) {
       const dx = player.x - this.x;
       const dy = player.y - this.y;
-      const dist = Math.hypot(dx, dy) || 1;
+      const baseAngle = Math.atan2(dy, dx);
+      const count = this.spreadCount;
 
-      const vx = (dx / dist) * this.projectileSpeed;
-      const vy = (dy / dist) * this.projectileSpeed;
-
-      projectiles.push(new window.Projectile(this.x, this.y + this.radius * 0.5, vx, vy));
+      for (let i = 0; i < count; i += 1) {
+        const offset = count === 1 ? 0 : (i - (count - 1) / 2) * this.spreadAngle;
+        const angle = baseAngle + offset;
+        const vx = Math.cos(angle) * this.projectileSpeed;
+        const vy = Math.sin(angle) * this.projectileSpeed;
+        projectiles.push(new window.Projectile(this.x, this.y + this.radius * 0.5, vx, vy));
+      }
     }
 
     render(ctx) {

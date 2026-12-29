@@ -15,10 +15,14 @@
       },
       2: {
         name: 'LEVEL 2 — ESCALATION',
-        enemyHealth: 7,
-        fireInterval: 1.4,
+        enemyHealth: 8,
+        fireInterval: 1.35,
         initialDelay: 0.8,
         projectileSpeed: 240,
+        patrolSpeed: 120,
+        spreadCount: 2,
+        spreadAngle: 0.22,
+        hasSwitches: true,
       },
     },
     scoring: {
