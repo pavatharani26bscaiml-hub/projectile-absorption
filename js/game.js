@@ -28,7 +28,7 @@
       this.levelConfig = levelConfig;
       this.state = 'playing'; // 'playing' | 'levelcomplete' | 'gameover'
       this.elapsedTime = 0;
-      this.timeRemaining = window.GAME_CONFIG.roundDuration;
+      this.timeRemaining = levelConfig.roundDuration || window.GAME_CONFIG.roundDuration;
       this.resultTitle = '';
       this.resultMessage = '';
 
@@ -36,12 +36,8 @@
       this.enemy = new window.Enemy(this.width, levelConfig);
       this.projectiles = [];
       this.playerProjectiles = [];
-      this.switches = levelConfig.hasSwitches
-        ? [
-            new window.EnvSwitch(120, this.height * 0.45),
-            new window.EnvSwitch(this.width - 120, this.height * 0.45),
-          ]
-        : [];
+      const switchPositions = levelConfig.switchPositions || [];
+      this.switches = switchPositions.map((pos) => new window.EnvSwitch(pos.x, pos.y));
       this.barrierY = this.height * 0.28;
       this.barrierOpen = !levelConfig.hasSwitches;
       this.absorbCap = levelConfig.absorbCap || null;
