@@ -13,6 +13,7 @@
         fireInterval: 1.85,
         initialDelay: 1.0,
         projectileSpeed: 190,
+        patrolSpeed: 65,
         switchPositions: [],
       },
       2: {
