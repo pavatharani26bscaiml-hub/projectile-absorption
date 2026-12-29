@@ -4,19 +4,20 @@
    * fires projectiles aimed toward the player.
    */
   class Enemy {
-    constructor(playWidth) {
-      const { arenaInset, enemy } = window.GAME_CONFIG;
+    constructor(playWidth, levelConfig) {
+      const { arenaInset, enemy, projectile } = window.GAME_CONFIG;
 
       this.radius = enemy.radius;
       this.x = playWidth / 2;
       this.y = arenaInset + this.radius + 32;
 
-      this.maxHealth = enemy.maxHealth;
-      this.health = enemy.maxHealth;
+      this.maxHealth = (levelConfig && levelConfig.enemyHealth) || enemy.maxHealth;
+      this.health = this.maxHealth;
       this.hitFlashTimer = 0;
 
-      this.fireInterval = enemy.fireInterval;
-      this.fireTimer = enemy.initialDelay;
+      this.fireInterval = (levelConfig && levelConfig.fireInterval) || enemy.fireInterval;
+      this.fireTimer = (levelConfig && levelConfig.initialDelay) || enemy.initialDelay;
+      this.projectileSpeed = (levelConfig && levelConfig.projectileSpeed) || projectile.speed;
     }
 
     takeDamage(amount = 1) {
@@ -38,13 +39,12 @@
     }
 
     _fireAt(player, projectiles) {
-      const { projectile } = window.GAME_CONFIG;
       const dx = player.x - this.x;
       const dy = player.y - this.y;
       const dist = Math.hypot(dx, dy) || 1;
 
-      const vx = (dx / dist) * projectile.speed;
-      const vy = (dy / dist) * projectile.speed;
+      const vx = (dx / dist) * this.projectileSpeed;
+      const vy = (dy / dist) * this.projectileSpeed;
 
       projectiles.push(new window.Projectile(this.x, this.y + this.radius * 0.5, vx, vy));
     }

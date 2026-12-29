@@ -170,6 +170,10 @@ body {
   transform: scale(0.97);
 }
 
+.overlay__button.hidden {
+  display: none;
+}
+
 #game-canvas {
   display: block;
   background-color: #070a10;

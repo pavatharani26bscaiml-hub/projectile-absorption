@@ -5,6 +5,22 @@
     arenaInset: 16,
     maxDeltaSeconds: 0.05,
     roundDuration: 60,
+    levels: {
+      1: {
+        name: 'LEVEL 1 — STARTER STAGE',
+        enemyHealth: 5,
+        fireInterval: 2.0,
+        initialDelay: 1.2,
+        projectileSpeed: 180,
+      },
+      2: {
+        name: 'LEVEL 2 — ESCALATION',
+        enemyHealth: 7,
+        fireInterval: 1.4,
+        initialDelay: 0.8,
+        projectileSpeed: 240,
+      },
+    },
     scoring: {
       absorb: 25,
       enemyHit: 100,

@@ -17,17 +17,33 @@
     }
 
     reset() {
-      this.state = 'playing'; // 'playing' | 'gameover'
-      this.elapsedTime = 0;
       this.score = 0;
+      this.startLevel(1);
+    }
+
+    startLevel(levelNumber) {
+      const levelConfig = window.GAME_CONFIG.levels[levelNumber] || window.GAME_CONFIG.levels[1];
+
+      this.level = levelNumber;
+      this.levelConfig = levelConfig;
+      this.state = 'playing'; // 'playing' | 'levelcomplete' | 'gameover'
+      this.elapsedTime = 0;
       this.timeRemaining = window.GAME_CONFIG.roundDuration;
       this.resultTitle = '';
       this.resultMessage = '';
 
       this.player = new window.Player(this.width, this.height);
-      this.enemy = new window.Enemy(this.width);
+      this.enemy = new window.Enemy(this.width, levelConfig);
       this.projectiles = [];
       this.playerProjectiles = [];
+    }
+
+    nextLevel() {
+      if (window.GAME_CONFIG.levels[this.level + 1]) {
+        this.startLevel(this.level + 1);
+      } else {
+        this.reset();
+      }
     }
 
     /**
@@ -72,7 +88,13 @@
       this.playerProjectiles = this.playerProjectiles.filter((proj) => proj.active);
 
       if (this.enemy.health <= 0) {
-        this._endGame('VICTORY', 'Enemy defeated!');
+        if (window.GAME_CONFIG.levels[this.level + 1]) {
+          this.state = 'levelcomplete';
+          this.resultTitle = `LEVEL ${this.level} COMPLETE`;
+          this.resultMessage = `Enemy defeated! Ready for Level ${this.level + 1}?`;
+        } else {
+          this._endGame('VICTORY', 'All levels cleared!');
+        }
       } else if (this.player.health <= 0) {
         this._endGame('DEFEAT', 'You ran out of health.');
       } else if (this.timeRemaining <= 0) {
@@ -123,7 +145,7 @@
     }
 
     _renderStarterGuide(ctx, width) {
-      if (this.elapsedTime > 14 || this.enemy.health < this.enemy.maxHealth) return;
+      if (this.level !== 1 || this.elapsedTime > 14 || this.enemy.health < this.enemy.maxHealth) return;
 
       const alpha = this.elapsedTime > 11 ? Math.max(0, (14 - this.elapsedTime) / 3) : 1;
       ctx.save();

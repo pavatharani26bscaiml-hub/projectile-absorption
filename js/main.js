@@ -10,6 +10,7 @@
   const overlayTitleEl = document.getElementById('gameover-title');
   const overlayMessageEl = document.getElementById('gameover-message');
   const overlayScoreEl = document.getElementById('gameover-score');
+  const nextLevelBtn = document.getElementById('next-level-btn');
   const restartBtn = document.getElementById('restart-btn');
 
   const { logicalWidth, logicalHeight, maxDeltaSeconds } = window.GAME_CONFIG;
@@ -47,6 +48,13 @@
   const input = new window.InputHandler(canvas);
   const game = new window.Game(canvas, ctx, input);
 
+  if (nextLevelBtn) {
+    nextLevelBtn.addEventListener('click', () => {
+      game.nextLevel();
+      if (overlayEl) overlayEl.classList.add('hidden');
+    });
+  }
+
   if (restartBtn) {
     restartBtn.addEventListener('click', () => {
       game.reset();
@@ -81,12 +89,24 @@
     }
 
     if (overlayEl) {
-      const isGameOver = game.state === 'gameover';
-      overlayEl.classList.toggle('hidden', !isGameOver);
-      if (isGameOver) {
+      const showOverlay = game.state === 'gameover' || game.state === 'levelcomplete';
+      overlayEl.classList.toggle('hidden', !showOverlay);
+      if (showOverlay) {
+        const isLevelComplete = game.state === 'levelcomplete';
         if (overlayTitleEl) overlayTitleEl.textContent = game.resultTitle;
         if (overlayMessageEl) overlayMessageEl.textContent = game.resultMessage;
-        if (overlayScoreEl) overlayScoreEl.textContent = `Final Score: ${game.score}`;
+        if (overlayScoreEl) {
+          overlayScoreEl.textContent = isLevelComplete
+            ? `Score: ${game.score}`
+            : `Final Score: ${game.score}`;
+        }
+        if (nextLevelBtn) {
+          nextLevelBtn.classList.toggle('hidden', !isLevelComplete);
+          nextLevelBtn.textContent = `Continue to Level ${game.level + 1}`;
+        }
+        if (restartBtn) {
+          restartBtn.classList.toggle('hidden', isLevelComplete);
+        }
       }
     }
 
