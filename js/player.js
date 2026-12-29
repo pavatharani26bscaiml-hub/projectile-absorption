@@ -22,6 +22,9 @@
       this.hitFlashTimer = 0;
       this.absorbTimer = 0;
       this.absorbCooldownTimer = 0;
+      this.absorbSuccessTimer = 0;
+      this.releaseTimer = 0;
+      this.chargePulseTime = 0;
       this._spaceWasDown = false;
     }
 
@@ -32,14 +35,17 @@
     onAbsorbSuccess() {
       this.hasAbsorbed = true;
       this.absorbTimer = 0;
+      this.absorbSuccessTimer = 0.28;
     }
 
     onProjectileHit() {
       this.hitFlashTimer = window.GAME_CONFIG.player.hitFlashDuration;
     }
 
-    update(dt, input, playerProjectiles) {
+    update(dt, input, playerProjectiles, sfx) {
       const { player, playerProjectile } = window.GAME_CONFIG;
+
+      this.chargePulseTime += dt;
 
       if (this.hitFlashTimer > 0) {
         this.hitFlashTimer = Math.max(0, this.hitFlashTimer - dt);
@@ -50,6 +56,12 @@
       if (this.absorbCooldownTimer > 0) {
         this.absorbCooldownTimer = Math.max(0, this.absorbCooldownTimer - dt);
       }
+      if (this.absorbSuccessTimer > 0) {
+        this.absorbSuccessTimer = Math.max(0, this.absorbSuccessTimer - dt);
+      }
+      if (this.releaseTimer > 0) {
+        this.releaseTimer = Math.max(0, this.releaseTimer - dt);
+      }
 
       const spaceDown = input.isKeyDown('Space');
       if (spaceDown && !this._spaceWasDown) {
@@ -58,6 +70,8 @@
             new window.Projectile(this.x, this.y - this.radius, 0, -playerProjectile.speed, 'player')
           );
           this.hasAbsorbed = false;
+          this.releaseTimer = 0.22;
+          if (sfx) sfx.playRelease();
         } else if (this.absorbCooldownTimer <= 0) {
           this.absorbTimer = player.absorbDuration;
           this.absorbCooldownTimer = player.absorbCooldown;
@@ -101,11 +115,48 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Inner energy core
+      // Inner energy core (pulses when storing a charge)
+      const coreScale = this.hasAbsorbed ? 1 + Math.sin(this.chargePulseTime * 8) * 0.2 : 1;
       ctx.beginPath();
-      ctx.arc(0, 0, radius * 0.32, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius * 0.32 * coreScale, 0, Math.PI * 2);
       ctx.fillStyle = this.hasAbsorbed ? player.absorbedColor : player.coreColor;
       ctx.fill();
+
+      // Orbiting charge indicator while storing a projectile
+      if (this.hasAbsorbed) {
+        const orbitAngle = this.chargePulseTime * 4;
+        const ox = Math.cos(orbitAngle) * (radius + 10);
+        const oy = Math.sin(orbitAngle) * (radius + 10);
+        ctx.beginPath();
+        ctx.arc(ox, oy, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = player.absorbedColor;
+        ctx.fill();
+      }
+
+      // Brief imploding ring effect on successful absorb
+      if (this.absorbSuccessTimer > 0) {
+        const progress = 1 - this.absorbSuccessTimer / 0.28;
+        const ringRadius = (radius + 22) * (1 - progress * 0.7);
+        ctx.beginPath();
+        ctx.arc(0, 0, ringRadius, 0, Math.PI * 2);
+        ctx.strokeStyle = player.absorbedColor;
+        ctx.globalAlpha = 1 - progress;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      // Brief upward flare & ring on releasing projectile
+      if (this.releaseTimer > 0) {
+        const progress = 1 - this.releaseTimer / 0.22;
+        ctx.beginPath();
+        ctx.arc(0, -radius - progress * 14, 8 * (1 - progress) + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = player.absorbedColor;
+        ctx.globalAlpha = 1 - progress;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
 
       // Brief hit/absorption ring effect
       if (this.hitFlashTimer > 0) {

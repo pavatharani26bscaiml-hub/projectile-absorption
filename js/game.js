@@ -17,6 +17,7 @@
 
       this.player = new window.Player(this.width, this.height);
       this.enemy = new window.Enemy(this.width);
+      this.sfx = new window.SoundFX();
 
       // Active entities
       this.projectiles = [];
@@ -28,7 +29,7 @@
      */
     update(dt) {
       this.elapsedTime += dt;
-      this.player.update(dt, this.input, this.playerProjectiles);
+      this.player.update(dt, this.input, this.playerProjectiles, this.sfx);
       this.enemy.update(dt, this.player, this.projectiles);
 
       for (const proj of this.projectiles) {
@@ -38,9 +39,11 @@
         if (this.player.isAbsorbing && this._isWithinRadius(proj, this.player, window.GAME_CONFIG.player.absorbRadius)) {
           proj.active = false;
           this.player.onAbsorbSuccess();
+          this.sfx.playAbsorb();
         } else if (this._isColliding(proj, this.player)) {
           proj.active = false;
           this.player.onProjectileHit();
+          this.sfx.playHit();
         }
       }
       this.projectiles = this.projectiles.filter((proj) => proj.active);
@@ -50,6 +53,7 @@
         if (proj.active && this.enemy.health > 0 && this._isColliding(proj, this.enemy)) {
           proj.active = false;
           this.enemy.takeDamage(1);
+          this.sfx.playEnemyHit();
         }
       }
       this.playerProjectiles = this.playerProjectiles.filter((proj) => proj.active);
