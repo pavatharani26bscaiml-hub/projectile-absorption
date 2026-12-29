@@ -46,6 +46,12 @@
       ctx.fillStyle = activated ? '#34d399' : '#64748b';
       ctx.fill();
 
+      // Visible state label
+      ctx.fillStyle = activated ? '#34d399' : '#94a3b8';
+      ctx.font = '600 10px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(activated ? 'ACTIVE' : 'LOCKED', 0, radius + 14);
+
       ctx.restore();
     }
   }

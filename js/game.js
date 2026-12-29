@@ -42,6 +42,8 @@
             new window.EnvSwitch(this.width - 120, this.height * 0.45),
           ]
         : [];
+      this.barrierY = this.height * 0.28;
+      this.barrierOpen = !levelConfig.hasSwitches;
     }
 
     nextLevel() {
@@ -99,13 +101,17 @@
             this.score += 50;
             this.sfx.playAbsorb();
             if (this.switches.every((s) => s.activated)) {
-              this.enemy.stun(2.5);
-              this.enemy.takeDamage(2);
+              this.barrierOpen = true;
+              this.enemy.stun(1.5);
               this.sfx.playEnemyHit();
-              for (const s of this.switches) s.reset();
             }
             break;
           }
+        }
+
+        if (proj.active && !this.barrierOpen && proj.y <= this.barrierY) {
+          proj.active = false;
+          this.sfx.playHit();
         }
 
         if (proj.active && this.enemy.health > 0 && this._isColliding(proj, this.enemy)) {
@@ -162,6 +168,7 @@
       this._renderBackground(ctx, width, height, colors);
       this._renderGrid(ctx, width, height, colors.grid);
       this._renderPlayAreaBorder(ctx, width, height, colors.arenaBorder);
+      this._renderBarrier(ctx, width);
 
       for (const sw of this.switches) {
         sw.render(ctx);
@@ -196,6 +203,41 @@
         width / 2,
         138
       );
+
+      ctx.restore();
+    }
+
+    _renderBarrier(ctx, width) {
+      if (this.switches.length === 0) return;
+
+      const inset = window.GAME_CONFIG.arenaInset + 8;
+      ctx.save();
+      ctx.lineWidth = 3;
+
+      if (this.barrierOpen) {
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+        ctx.setLineDash([8, 10]);
+        ctx.beginPath();
+        ctx.moveTo(inset, this.barrierY);
+        ctx.lineTo(width - inset, this.barrierY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#34d399';
+        ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ROUTE OPEN', width / 2, this.barrierY - 8);
+      } else {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(inset, this.barrierY);
+        ctx.lineTo(width - inset, this.barrierY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fb7185';
+        ctx.font = '600 11px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('BARRIER LOCKED — HIT BOTH SWITCHES TO OPEN', width / 2, this.barrierY - 8);
+      }
 
       ctx.restore();
     }
