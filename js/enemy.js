@@ -118,6 +118,15 @@
       ctx.save();
       ctx.translate(x, y);
 
+      // Clearly visible red target glow ring
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 1.35, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
       if (this.variant === 'warden') {
         // Level 2 armored twin-wing hull
         ctx.beginPath();
