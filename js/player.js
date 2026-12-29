@@ -21,24 +21,12 @@
 
     update(dt, input) {
       let moveX = 0;
-      let moveY = 0;
 
       if (input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA')) moveX -= 1;
       if (input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD')) moveX += 1;
-      if (input.isKeyDown('ArrowUp') || input.isKeyDown('KeyW')) moveY -= 1;
-      if (input.isKeyDown('ArrowDown') || input.isKeyDown('KeyS')) moveY += 1;
-
-      if (moveX !== 0 && moveY !== 0) {
-        const inv = 1 / Math.SQRT2;
-        moveX *= inv;
-        moveY *= inv;
-      }
 
       this.vx = moveX * this.speed;
-      this.vy = moveY * this.speed;
-
       this.x = Math.max(this.minX, Math.min(this.maxX, this.x + this.vx * dt));
-      this.y = Math.max(this.minY, Math.min(this.maxY, this.y + this.vy * dt));
     }
 
     render(ctx) {
